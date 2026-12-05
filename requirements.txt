@@ -1,0 +1,16 @@
+flask
+mysql-connector-python
+bcrypt
+
+frase larga:hola_IOT_Agile
+
+Para iniciar:
+
+$env:DB_PASSWORD="Sh13574147"
+$env:SECRET_KEY="hola_IOT_Agile"
+
+python app.py
+
+
+contraseñas: admin/admin123
+	     encargado/enc123

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block c %}<h4>Alertas</h4>{% for a in alertas %}<div class="alert alert-{{ 'danger' if a.estado in ['Agotado','Vencido'] else 'warning' }}"><b>{{ a.nombre }}</b>: {{ a.estado }} (stock {{ a.cantidad }}, mínimo {{ a.stock_minimo }}, vence {{ a.fecha_vencimiento or '-' }})</div>
+{% else %}<p>Sin alertas.</p>{% endfor %}{% endblock %}

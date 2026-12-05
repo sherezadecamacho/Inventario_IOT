@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<div class="d-flex justify-content-between mb-3"><h4>Inventario</h4><a class="btn btn-primary" href="/insumo/nuevo">+ Nuevo insumo</a></div>
+<div class="table-responsive"><table class="table table-sm bg-white"><tr><th>Nombre</th><th>Cantidad</th><th>Mínimo</th><th>Precio</th><th>Vence</th><th>Proveedor</th><th>Estado</th><th></th></tr>
+{% for i in insumos %}{% set c = {'Normal':'success','Stock bajo':'warning','Próximo a vencer':'warning','Agotado':'danger','Vencido':'danger'}[i.estado] %}
+<tr><td>{{ i.nombre }}</td><td>{{ i.cantidad }} {{ i.unidad_medida }}</td><td>{{ i.stock_minimo }}</td><td>{{ i.precio|cop }}</td><td>{{ i.fecha_vencimiento or '-' }}</td><td>{{ i.proveedor or '-' }}</td>
+<td><span class="badge text-bg-{{ c }}">{{ i.estado }}</span></td><td><a href="/insumo/{{ i.id_insumo }}" class="btn btn-outline-primary btn-sm">Editar</a>
+{% if session.rol == 'Administrador' %}<form method="post" action="/insumo/{{ i.id_insumo }}/eliminar" class="d-inline" onsubmit="return confirm('¿Eliminar este insumo?')"><button class="btn btn-outline-danger btn-sm">Eliminar</button></form>{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}

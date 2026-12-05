@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block c %}<h4>Usuarios</h4>
+<form method="post" class="row g-2 bg-white p-3 rounded mb-4">
+<div class="col-md-3"><input name="nombre" class="form-control" placeholder="Nombre" required></div>
+<div class="col-md-2"><input name="usuario" class="form-control" placeholder="Identificación" required></div>
+<div class="col-md-2"><input name="clave" type="password" class="form-control" placeholder="Contraseña (mín. 6)" required></div>
+<div class="col-md-3"><select name="rol" class="form-select"><option value="1">Administrador</option><option value="2">Encargado</option></select></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Crear</button></div></form>
+<table class="table table-sm bg-white"><tr><th>Nombre</th><th>Identificación</th><th>Rol</th><th></th></tr>
+{% for u in usuarios %}<tr><td>{{ u.nombre }}</td><td>{{ u.usuario }}</td><td>{{ u.nombre_rol }}</td>
+<td><form method="post" action="/usuarios/{{ u.id_usuario }}/eliminar" onsubmit="return confirm('¿Eliminar este usuario?')"><button class="btn btn-outline-danger btn-sm">Eliminar</button></form></td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block c %}<h4>Reporte: productos agotados</h4>
+<table class="table table-sm bg-white"><tr><th>Nombre</th><th>Unidad</th><th>Stock mínimo</th><th>Proveedor</th><th>Última salida</th></tr>
+{% for a in agotados %}<tr><td>{{ a.nombre }}</td><td>{{ a.unidad_medida }}</td><td>{{ a.stock_minimo }}</td><td>{{ a.proveedor or '-' }}</td><td>{{ a.ultima_salida or 'Sin salidas' }}</td></tr>
+{% else %}<tr><td colspan="5">No hay productos agotados.</td></tr>{% endfor %}</table>
+<a href="/movimientos" class="btn btn-outline-primary">Ver historial de movimientos por fechas</a>{% endblock %}
