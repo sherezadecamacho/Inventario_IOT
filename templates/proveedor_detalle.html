@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}<h4>{{ p.nombre }}</h4>
+<div class="bg-white p-3 rounded mb-3"><p class="mb-1"><b>Teléfono:</b> {{ p.telefono or '-' }}</p><p class="mb-1"><b>Correo:</b> {{ p.correo or '-' }}</p><p class="mb-0"><b>Dirección:</b> {{ p.direccion or '-' }}</p></div>
+<h5>Insumos que suministra</h5>
+<table class="table table-sm bg-white"><tr><th>Insumo</th><th>Cantidad</th></tr>
+{% for i in insumos %}<tr><td>{{ i.nombre }}</td><td>{{ i.cantidad }} {{ i.unidad_medida }}</td></tr>
+{% else %}<tr><td colspan="2">Sin insumos asociados.</td></tr>{% endfor %}</table>
+<a href="/proveedores" class="btn btn-secondary">Volver</a>{% endblock %}

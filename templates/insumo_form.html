@@ -5,6 +5,17 @@
 <div class="col-md-3"><label>Stock mínimo</label><input name="minimo" type="number" min="0" class="form-control" value="{{ i.stock_minimo if i else 0 }}" required></div>
 <div class="col-md-3"><label>Precio</label><input name="precio" type="number" step="0.01" min="0" class="form-control" value="{{ i.precio if i }}" required></div>
 <div class="col-md-3"><label>Vencimiento (opcional)</label><input name="vence" type="date" class="form-control" value="{{ i.fecha_vencimiento if i and i.fecha_vencimiento }}"></div>
-<div class="col-md-3"><label>Proveedor</label><select name="proveedor" class="form-select"><option value="">Otros / ninguno</option>
-{% for p in proveedores %}<option value="{{ p.id_proveedor }}" {{ 'selected' if i and i.id_proveedor == p.id_proveedor }}>{{ p.nombre }}</option>{% endfor %}</select></div>
-<div class="col-12"><button class="btn btn-primary">Guardar</button> <a href="/inventario" class="btn btn-secondary">Cancelar</a></div></form>{% endblock %}
+<div class="col-md-3"><label>Proveedor</label><select name="proveedor" class="form-select"><option value="">Ninguno</option>
+{% for p in proveedores %}<option value="{{ p.id_proveedor }}" {{ 'selected' if i and i.id_proveedor == p.id_proveedor }}>{{ p.nombre }}</option>{% endfor %}
+<option value="otros">Otros (registrar nuevo proveedor)</option></select></div>
+<div id="nuevoProv" class="col-12 d-none"><div class="border rounded p-3 bg-light"><h6>Nuevo proveedor</h6><div class="row g-2">
+<div class="col-md-3"><input name="p_nombre" class="form-control" placeholder="Nombre"></div>
+<div class="col-md-2"><input name="p_telefono" class="form-control" placeholder="Teléfono"></div>
+<div class="col-md-3"><input name="p_correo" class="form-control" placeholder="Correo"></div>
+<div class="col-md-4"><input name="p_direccion" class="form-control" placeholder="Dirección"></div></div></div></div>
+<div class="col-12"><button class="btn btn-primary">Guardar</button> <a href="/inventario" class="btn btn-secondary">Cancelar</a></div></form>
+<script>
+const sel = document.querySelector('[name=proveedor]'), box = document.getElementById('nuevoProv'), pn = document.querySelector('[name=p_nombre]');
+function mostrar() { const o = sel.value === 'otros'; box.classList.toggle('d-none', !o); pn.required = o; }
+sel.addEventListener('change', mostrar); mostrar();
+</script>{% endblock %}

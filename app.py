@@ -3,7 +3,7 @@ from datetime import date
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from app.servicio import servicios as S
-from app.dao.dao import InsumoDAO, ProveedorDAO, MovimientoDAO, GestionUsuarioDAO, ReporteDAO
+from app.dao.dao import InsumoDAO, ProveedorDAO, MovimientoDAO, GestionUsuarioDAO, ReporteDAO, GestionProveedorDAO
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "dev-cambiar")
@@ -41,8 +41,13 @@ def inventario(): return render_template("inventario.html", insumos=S.inventario
 def _datos():
     f = request.form
     if not f["nombre"].strip() or not f["unidad"].strip(): raise ValueError("Nombre y unidad son obligatorios.")
-    return (f["nombre"].strip(), int(f["cantidad"]), f["unidad"].strip(), int(f["minimo"]), float(f["precio"]),
-            f["vence"] or None, f["proveedor"] or None)
+    try: cantidad, minimo, precio = int(f["cantidad"]), int(f["minimo"]), float(f["precio"])
+    except ValueError: raise ValueError("Revisa los datos numéricos.")
+    if cantidad < 0 or minimo < 0 or precio < 0: raise ValueError("Los valores no pueden ser negativos.")
+    prov = f["proveedor"] or None
+    if prov == "otros":
+        prov = S.crear_proveedor(f.get("p_nombre", ""), f.get("p_telefono", ""), f.get("p_correo", ""), f.get("p_direccion", ""))
+    return (f["nombre"].strip(), cantidad, f["unidad"].strip(), minimo, precio, f["vence"] or None, prov)
 
 @app.route("/insumo/nuevo", methods=["GET", "POST"])
 @app.route("/insumo/<int:id>", methods=["GET", "POST"])
@@ -52,7 +57,7 @@ def insumo(id=None):
         try:
             InsumoDAO.actualizar(_datos(), id) if id else InsumoDAO.crear(_datos())
             flash("Insumo guardado.", "success"); return redirect(url_for("inventario"))
-        except ValueError as e: flash(str(e) if "obligatorios" in str(e) else "Revisa los datos numéricos.", "danger")
+        except ValueError as e: flash(str(e), "danger")
     return render_template("insumo_form.html", i=InsumoDAO.obtener(id) if id else None, proveedores=ProveedorDAO.listar())
 
 @app.route("/insumo/<int:id>/eliminar", methods=["POST"])
@@ -102,5 +107,23 @@ def eliminar_usuario(id):
 @app.route("/reportes")
 @requiere()
 def reportes(): return render_template("reportes.html", agotados=ReporteDAO.agotados())
+@app.route("/proveedores", methods=["GET", "POST"])
+@requiere()
+def proveedores():
+    if request.method == "POST":
+        try:
+            S.crear_proveedor(request.form["nombre"], request.form["telefono"], request.form["correo"], request.form["direccion"])
+            flash("Proveedor registrado.", "success")
+        except ValueError as e: flash(str(e), "danger")
+        return redirect(url_for("proveedores"))
+    return render_template("proveedores.html", proveedores=ProveedorDAO.listar())
+
+@app.route("/proveedores/<int:id>")
+@requiere()
+def proveedor_detalle(id):
+    p = GestionProveedorDAO.obtener(id)
+    if not p:
+        flash("Proveedor no encontrado.", "danger"); return redirect(url_for("proveedores"))
+    return render_template("proveedor_detalle.html", p=p, insumos=GestionProveedorDAO.insumos(id))
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8081)  # accesible desde la LAN

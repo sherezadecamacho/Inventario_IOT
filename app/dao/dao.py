@@ -66,3 +66,13 @@ class ReporteDAO:
         return consultar("""SELECT i.nombre, i.unidad_medida, i.stock_minimo, p.nombre AS proveedor,
             (SELECT MAX(m.fecha) FROM movimiento m WHERE m.id_insumo=i.id_insumo AND m.tipo_movimiento='Salida') AS ultima_salida
             FROM insumo i LEFT JOIN proveedor p USING(id_proveedor) WHERE i.cantidad=0 ORDER BY i.nombre""")
+
+class GestionProveedorDAO:
+    @staticmethod
+    def obtener(i): return consultar("SELECT * FROM proveedor WHERE id_proveedor=%s", (i,), True)
+    @staticmethod
+    def crear(d): return ejecutar("INSERT INTO proveedor (nombre,telefono,correo,direccion) VALUES (%s,%s,%s,%s)", d)
+    @staticmethod
+    def insumos(i): return consultar("SELECT nombre, cantidad, unidad_medida FROM insumo WHERE id_proveedor=%s ORDER BY nombre", (i,))
+    @staticmethod
+    def existe(nombre): return consultar("SELECT 1 FROM proveedor WHERE LOWER(nombre)=LOWER(%s)", (nombre,), True)

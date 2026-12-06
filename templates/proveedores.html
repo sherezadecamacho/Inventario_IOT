@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block c %}<h4>Proveedores</h4>
+<form method="post" class="row g-2 bg-white p-3 rounded mb-4">
+<div class="col-md-3"><input name="nombre" class="form-control" placeholder="Nombre" required></div>
+<div class="col-md-2"><input name="telefono" class="form-control" placeholder="Teléfono"></div>
+<div class="col-md-3"><input name="correo" class="form-control" placeholder="Correo"></div>
+<div class="col-md-3"><input name="direccion" class="form-control" placeholder="Dirección"></div>
+<div class="col-md-1"><button class="btn btn-primary w-100">+</button></div></form>
+<table class="table table-sm bg-white"><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Dirección</th><th></th></tr>
+{% for p in proveedores %}<tr><td>{{ p.nombre }}</td><td>{{ p.telefono or '-' }}</td><td>{{ p.correo or '-' }}</td><td>{{ p.direccion or '-' }}</td>
+<td><a href="/proveedores/{{ p.id_proveedor }}" class="btn btn-outline-primary btn-sm">Ver detalle</a></td></tr>{% endfor %}</table>{% endblock %}

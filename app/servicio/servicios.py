@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 import bcrypt
-from app.dao.dao import UsuarioDAO, InsumoDAO, MovimientoDAO, GestionUsuarioDAO
+from app.dao.dao import UsuarioDAO, InsumoDAO, MovimientoDAO, GestionUsuarioDAO, GestionProveedorDAO
 
 def estado(i):
     hoy, v = date.today(), i["fecha_vencimiento"]
@@ -37,3 +37,11 @@ def crear_usuario(nombre, usuario, clave, id_rol):
         raise ValueError("Esa identificación ya existe.")
     hash_clave = bcrypt.hashpw(clave.encode(), bcrypt.gensalt()).decode()
     GestionUsuarioDAO.crear(nombre, usuario, hash_clave, id_rol)
+
+def crear_proveedor(nombre, telefono, correo, direccion):
+    nombre, telefono, correo = nombre.strip(), telefono.strip(), correo.strip()
+    if not nombre: raise ValueError("El nombre del proveedor es obligatorio.")
+    if telefono and not telefono.isdigit(): raise ValueError("El teléfono solo debe tener números.")
+    if correo and "@" not in correo: raise ValueError("El correo no es válido.")
+    if GestionProveedorDAO.existe(nombre): raise ValueError("Ese proveedor ya existe.")
+    return GestionProveedorDAO.crear((nombre, telefono or None, correo or None, direccion.strip() or None))
