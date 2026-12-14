@@ -31,6 +31,7 @@ Inventario_IOT/
 │   ├── dao/            Acceso a datos (consultas SQL)
 │   └── servicio/       Lógica de negocio y validaciones
 ├── database/           esquema.sql, datos_prueba.sql y modelo físico
+├── static/             Estilos de Bootstrap servidos localmente
 └── templates/          Vistas HTML
 ```
 
@@ -92,7 +93,6 @@ Este es el avance de la segunda entrega del PMV. Pendiente para la entrega final
 
 - Detalle del insumo con foto y carga de imágenes
 - Edición de usuarios (nombre y rol)
-- Servir Bootstrap de forma local (hoy se carga desde internet)
 - Pruebas en red con varios equipos y respaldos con `mysqldump`
 
 ## Autora
