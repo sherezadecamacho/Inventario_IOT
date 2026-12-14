@@ -76,3 +76,9 @@ class GestionProveedorDAO:
     def insumos(i): return consultar("SELECT nombre, cantidad, unidad_medida FROM insumo WHERE id_proveedor=%s ORDER BY nombre", (i,))
     @staticmethod
     def existe(nombre): return consultar("SELECT 1 FROM proveedor WHERE LOWER(nombre)=LOWER(%s)", (nombre,), True)
+
+class EdicionUsuarioDAO:
+    @staticmethod
+    def obtener(i): return consultar("SELECT id_usuario, nombre, usuario, id_rol FROM usuario WHERE id_usuario=%s", (i,), True)
+    @staticmethod
+    def actualizar(i, nombre, id_rol): ejecutar("UPDATE usuario SET nombre=%s, id_rol=%s WHERE id_usuario=%s", (nombre, id_rol, i))

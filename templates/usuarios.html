@@ -7,4 +7,4 @@
 <div class="col-md-2"><button class="btn btn-primary w-100">Crear</button></div></form>
 <table class="table table-sm bg-white"><tr><th>Nombre</th><th>Identificación</th><th>Rol</th><th></th></tr>
 {% for u in usuarios %}<tr><td>{{ u.nombre }}</td><td>{{ u.usuario }}</td><td>{{ u.nombre_rol }}</td>
-<td><form method="post" action="/usuarios/{{ u.id_usuario }}/eliminar" onsubmit="return confirm('¿Eliminar este usuario?')"><button class="btn btn-outline-danger btn-sm">Eliminar</button></form></td></tr>{% endfor %}</table>{% endblock %}
+<td><a href="/usuarios/{{ u.id_usuario }}/editar" class="btn btn-outline-primary btn-sm">Editar</a> <form class="d-inline" method="post" action="/usuarios/{{ u.id_usuario }}/eliminar" onsubmit="return confirm('¿Eliminar este usuario?')"><button class="btn btn-outline-danger btn-sm">Eliminar</button></form></td></tr>{% endfor %}</table>{% endblock %}

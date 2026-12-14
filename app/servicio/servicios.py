@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 import bcrypt
-from app.dao.dao import UsuarioDAO, InsumoDAO, MovimientoDAO, GestionUsuarioDAO, GestionProveedorDAO
+from app.dao.dao import UsuarioDAO, InsumoDAO, MovimientoDAO, GestionUsuarioDAO, GestionProveedorDAO, EdicionUsuarioDAO
 
 def estado(i):
     hoy, v = date.today(), i["fecha_vencimiento"]
@@ -45,3 +45,12 @@ def crear_proveedor(nombre, telefono, correo, direccion):
     if correo and "@" not in correo: raise ValueError("El correo no es válido.")
     if GestionProveedorDAO.existe(nombre): raise ValueError("Ese proveedor ya existe.")
     return GestionProveedorDAO.crear((nombre, telefono or None, correo or None, direccion.strip() or None))
+
+def editar_usuario(id_usuario, nombre, id_rol, id_sesion):
+    nombre = nombre.strip()
+    if not nombre: raise ValueError("El nombre es obligatorio.")
+    actual = EdicionUsuarioDAO.obtener(id_usuario)
+    if not actual: raise ValueError("Usuario no encontrado.")
+    if id_usuario == id_sesion and id_rol != actual["id_rol"]:
+        raise ValueError("No puedes cambiar tu propio rol.")
+    EdicionUsuarioDAO.actualizar(id_usuario, nombre, id_rol)

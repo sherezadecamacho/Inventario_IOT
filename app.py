@@ -3,7 +3,7 @@ from datetime import date
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from app.servicio import servicios as S
-from app.dao.dao import InsumoDAO, ProveedorDAO, MovimientoDAO, GestionUsuarioDAO, ReporteDAO, GestionProveedorDAO
+from app.dao.dao import InsumoDAO, ProveedorDAO, MovimientoDAO, GestionUsuarioDAO, ReporteDAO, GestionProveedorDAO, EdicionUsuarioDAO
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY", "dev-cambiar")
@@ -125,5 +125,18 @@ def proveedor_detalle(id):
     if not p:
         flash("Proveedor no encontrado.", "danger"); return redirect(url_for("proveedores"))
     return render_template("proveedor_detalle.html", p=p, insumos=GestionProveedorDAO.insumos(id))
+@app.route("/usuarios/<int:id>/editar", methods=["GET", "POST"])
+@requiere("Administrador")
+def editar_usuario(id):
+    u = EdicionUsuarioDAO.obtener(id)
+    if not u:
+        flash("Usuario no encontrado.", "danger"); return redirect(url_for("usuarios"))
+    if request.method == "POST":
+        try:
+            S.editar_usuario(id, request.form["nombre"], int(request.form["rol"]), session["id"])
+            if id == session["id"]: session["usuario"] = request.form["nombre"].strip()
+            flash("Usuario actualizado.", "success"); return redirect(url_for("usuarios"))
+        except ValueError as e: flash(str(e), "danger")
+    return render_template("usuario_editar.html", u=u)
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8081)  # accesible desde la LAN

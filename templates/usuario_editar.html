@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block c %}<h4>Editar usuario</h4>
+<form method="post" class="row g-3 bg-white p-3 rounded">
+<div class="col-md-4"><label>Nombre</label><input name="nombre" class="form-control" value="{{ u.nombre }}" required></div>
+<div class="col-md-3"><label>Identificación</label><input class="form-control" value="{{ u.usuario }}" disabled></div>
+<div class="col-md-3"><label>Rol</label><select name="rol" class="form-select"><option value="1" {{ 'selected' if u.id_rol == 1 }}>Administrador</option><option value="2" {{ 'selected' if u.id_rol == 2 }}>Encargado</option></select></div>
+<div class="col-12"><button class="btn btn-primary">Guardar</button> <a href="/usuarios" class="btn btn-secondary">Cancelar</a></div></form>{% endblock %}
